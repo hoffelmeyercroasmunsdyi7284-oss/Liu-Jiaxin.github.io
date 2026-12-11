@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="一个可在浏览器直接游玩的俄罗斯方块游戏，支持键盘与触屏操作。">
+  <title>TETRIS · 俄罗斯方块</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>TETRIS</h1>
+          <p>俄罗斯方块 · 经典重现</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" type="button" title="音效开关" aria-label="音效开关">♪</button>
+        <button id="pauseBtn" class="icon-btn" type="button" title="暂停 / 继续 (P)" aria-label="暂停或继续">Ⅱ</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel panel-left">
+        <section class="card">
+          <h2>得分 <span class="en">SCORE</span></h2>
+          <div id="score" class="score-value">0</div>
+          <div class="score-row"><span>最高分</span><strong id="best">0</strong></div>
+        </section>
+
+        <section class="card">
+          <h2>暂存 <span class="en">HOLD · C</span></h2>
+          <canvas id="holdCanvas" class="mini-canvas" width="120" height="80" aria-label="暂存方块"></canvas>
+        </section>
+
+        <section class="card stats">
+          <div><span>等级</span><strong id="level">1</strong></div>
+          <div><span>消行</span><strong id="lines">0</strong></div>
+        </section>
+
+        <section class="card help">
+          <h2>操作 <span class="en">CONTROLS</span></h2>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd><span>左右移动</span></li>
+            <li><kbd>↓</kbd><span>软降</span></li>
+            <li><kbd>↑</kbd><kbd>X</kbd><span>顺时针旋转</span></li>
+            <li><kbd>Z</kbd><span>逆时针旋转</span></li>
+            <li><kbd>Space</kbd><span>硬降</span></li>
+            <li><kbd>C</kbd><span>暂存</span></li>
+            <li><kbd>P</kbd><span>暂停</span></li>
+            <li><kbd>R</kbd><span>重新开始</span></li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="board-frame">
+          <canvas id="board" width="300" height="600" aria-label="俄罗斯方块游戏区域"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-inner">
+              <p class="overlay-kicker" id="overlayKicker">READY?</p>
+              <h2 id="overlayTitle">俄罗斯方块</h2>
+              <p id="overlayText">用方向键移动，空格键直接落下。<br>消除整行即可得分。</p>
+              <button id="startBtn" class="primary-btn" type="button">开始游戏</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel panel-right">
+        <section class="card">
+          <h2>下一个 <span class="en">NEXT</span></h2>
+          <canvas id="nextCanvas" class="next-canvas" width="120" height="300" aria-label="接下来的方块"></canvas>
+        </section>
+        <section class="card">
+          <h2>计分规则 <span class="en">SCORING</span></h2>
+          <ul class="rule-list">
+            <li><span>单行</span><strong>100 × 等级</strong></li>
+            <li><span>双行</span><strong>300 × 等级</strong></li>
+            <li><span>三行</span><strong>500 × 等级</strong></li>
+            <li><span>四行</span><strong>800 × 等级</strong></li>
+            <li><span>硬降</span><strong>2 分 / 格</strong></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <div class="touch-controls" aria-label="触屏操作">
+      <button type="button" data-action="left" aria-label="左移">←</button>
+      <button type="button" data-action="rotate" aria-label="旋转">⟳</button>
+      <button type="button" data-action="right" aria-label="右移">→</button>
+      <button type="button" data-action="down" aria-label="软降">↓</button>
+      <button type="button" data-action="hold" aria-label="暂存">H</button>
+      <button type="button" data-action="drop" aria-label="硬降">⇣</button>
+    </div>
+
+    <footer class="footer">7-BAG 随机器 · 幽灵方块 · 暂存系统 · 等级加速</footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
